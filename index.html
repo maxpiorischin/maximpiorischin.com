@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maxim Piorischin</title>
+  <meta
+    name="description"
+    content="Maxim Piorischin, software engineer at Shopify. Working on spec-driven development and interested in decentralized finance."
+  />
+  <meta name="theme-color" content="#faf8f4" />
+
+  <meta property="og:title" content="Maxim Piorischin" />
+  <meta
+    property="og:description"
+    content="Software engineer at Shopify, working on spec-driven development and interested in decentralized finance."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maximpiorischin.com/" />
+  <link rel="canonical" href="https://maximpiorischin.com/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "dusk") {
+          document.documentElement.setAttribute("data-theme", "dusk");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1 class="name">Maxim Piorischin</h1>
+      <button
+        type="button"
+        class="switch"
+        id="theme-switch"
+        role="switch"
+        aria-checked="false"
+        aria-label="Toggle dusk theme"
+      >
+        <span class="switch-thumb" aria-hidden="true">
+          <svg class="switch-icon" viewBox="0 0 24 24" fill="none">
+            <mask id="moon-mask">
+              <rect width="24" height="24" fill="white" />
+              <circle class="switch-cutout" cx="16" cy="8" r="6" fill="black" />
+            </mask>
+            <circle
+              class="switch-core"
+              cx="12"
+              cy="12"
+              r="5"
+              fill="currentColor"
+              mask="url(#moon-mask)"
+            />
+            <g class="switch-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="2" x2="12" y2="4.2" />
+              <line x1="12" y1="19.8" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.48" y2="6.48" />
+              <line x1="17.52" y1="17.52" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4.2" y2="12" />
+              <line x1="19.8" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.48" y2="17.52" />
+              <line x1="17.52" y1="6.48" x2="19.07" y2="4.93" />
+            </g>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <section class="bio" aria-label="About">
+      <p>
+        Hey, I’m a software engineer on the Subscriptions team at
+        <a
+          class="inline-link inline-link--shopify"
+          href="https://www.shopify.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Shopify</a>.
+      </p>
+      <p>
+        Lately I’ve enjoyed working on <strong>spec-driven development</strong>, and I also like
+        <strong>decentralized finance</strong>.
+      </p>
+    </section>
+
+    <section class="links-wrap" aria-label="Links">
+      <nav class="links-nav" id="links-nav">
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <a
+          class="nav-link"
+          href="https://github.com/maxpiorischin"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <span class="nav-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a
+          class="nav-link"
+          href="https://www.linkedin.com/in/maximpiorischin"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>LinkedIn</span>
+          <span class="nav-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <span class="email-group">
+          <a class="nav-link nav-link--email" href="mailto:maximpiorischin@gmail.com">
+            <span>maximpiorischin@gmail.com</span>
+          </a>
+          <button
+            type="button"
+            class="copy-btn"
+            id="copy-email"
+            data-email="maximpiorischin@gmail.com"
+            aria-label="Copy email address"
+          >
+            <span class="copy-slot">
+              <span class="copy-word">copy</span>
+              <span class="copy-word" aria-hidden="true">copied</span>
+            </span>
+          </button>
+        </span>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-switch");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function isDusk() {
+        return root.getAttribute("data-theme") === "dusk";
+      }
+
+      function syncSwitch() {
+        if (!toggle) return;
+        toggle.setAttribute("aria-checked", isDusk() ? "true" : "false");
+      }
+
+      syncSwitch();
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var nextDusk = !isDusk();
+          var apply = function () {
+            if (nextDusk) {
+              root.setAttribute("data-theme", "dusk");
+              try { localStorage.setItem("theme", "dusk"); } catch (e) {}
+            } else {
+              root.removeAttribute("data-theme");
+              try { localStorage.setItem("theme", "light"); } catch (e) {}
+            }
+            syncSwitch();
+          };
+
+          if (!document.startViewTransition || reducedMotion.matches) {
+            apply();
+            return;
+          }
+
+          var rect = toggle.getBoundingClientRect();
+          var x = rect.left + rect.width / 2;
+          var y = rect.top + rect.height / 2;
+          var maxRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+
+          var transition = document.startViewTransition(apply);
+          transition.ready.then(function () {
+            root.animate(
+              {
+                clipPath: [
+                  "circle(0px at " + x + "px " + y + "px)",
+                  "circle(" + maxRadius + "px at " + x + "px " + y + "px)"
+                ]
+              },
+              {
+                duration: 520,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                pseudoElement: "::view-transition-new(root)"
+              }
+            );
+          });
+        });
+      }
+
+      /* Fluid sliding hover pill across links */
+      var nav = document.getElementById("links-nav");
+      var pill = document.getElementById("nav-pill");
+      if (nav && pill) {
+        var links = nav.querySelectorAll(".nav-link");
+        var active = false;
+
+        function movePill(el) {
+          var navRect = nav.getBoundingClientRect();
+          var elRect = el.getBoundingClientRect();
+          if (!active) {
+            pill.classList.add("no-glide");
+          }
+          pill.style.width = elRect.width + "px";
+          pill.style.height = elRect.height + "px";
+          pill.style.transform =
+            "translate3d(" + (elRect.left - navRect.left) + "px," + (elRect.top - navRect.top) + "px,0)";
+          if (!active) {
+            void pill.offsetWidth;
+            pill.classList.remove("no-glide");
+            active = true;
+          }
+          pill.style.opacity = "1";
+        }
+
+        function hidePill() {
+          pill.style.opacity = "0";
+          active = false;
+        }
+
+        links.forEach(function (link) {
+          link.addEventListener("pointerenter", function () { movePill(link); });
+          link.addEventListener("focus", function () { movePill(link); });
+        });
+
+        nav.addEventListener("pointerleave", hidePill);
+        nav.addEventListener("focusout", function (e) {
+          if (!nav.contains(e.relatedTarget)) hidePill();
+        });
+      }
+
+      /* Slot-roll copy email button */
+      var copyBtn = document.getElementById("copy-email");
+      if (copyBtn && navigator.clipboard) {
+        var timer = null;
+        copyBtn.addEventListener("click", function () {
+          var email = copyBtn.getAttribute("data-email");
+          navigator.clipboard.writeText(email).then(function () {
+            copyBtn.setAttribute("data-copied", "true");
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              copyBtn.removeAttribute("data-copied");
+            }, 1800);
+          });
+        });
+      } else if (copyBtn) {
+        copyBtn.hidden = true;
+      }
+    })();
+  </script>
+</body>
+</html>
